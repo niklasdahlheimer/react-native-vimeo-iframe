@@ -20,6 +20,35 @@ const addListeners = () => {
     sendEvent('fullscreenchange', { e, orientation });
   }, false);
   
+  window.addEventListener("message", (event) => {
+    try {
+      const message = JSON.parse(event.data);
+      if (!message || !message.command || !video) return;
+
+      switch (message.command) {
+        case 'play':
+          video.play();
+          break;
+        case 'pause':
+          video.pause();
+          break;
+        case 'seekTo':
+          video.currentTime = message.value || 0;
+          break;
+        case 'setVolume':
+          video.volume = message.value;
+          break;
+        case 'mute':
+          video.muted = true;
+          break;
+        case 'unmute':
+          video.muted = false;
+          break;
+      }
+    } catch (e) {
+      sendEvent('error', { error: 'Invalid JSON or unknown command' });
+    }
+  });  
 
   video.addEventListener("timeupdate", (e) => {
     const percent = Math.round((e.target.currentTime / e.target.duration)*100).toFixed();
