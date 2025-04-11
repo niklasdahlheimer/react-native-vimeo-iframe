@@ -35,3 +35,11 @@ export const PlayerEvents = [
 ] as const
 
 export type PlayerEvent = (typeof PlayerEvents)[number]
+
+export type VimeoRef = {
+  play: () => void
+  pause: () => void
+  mute: () => void
+  unmute: () => void
+  seekTo: (seconds: number) => void
+}

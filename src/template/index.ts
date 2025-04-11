@@ -35,9 +35,6 @@ const tryAttachListeners = () => {
         case 'seekTo':
           video.currentTime = message.value || 0;
           break;
-        case 'setVolume':
-          video.volume = message.value;
-          break;
         case 'mute':
           video.muted = true;
           break;
