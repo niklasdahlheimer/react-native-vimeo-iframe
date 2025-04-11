@@ -8,9 +8,9 @@ const sendEvent = (name, data) => {
   window.ReactNativeWebView.postMessage(JSON.stringify({ name, data }));
 };
 
-const addListeners = () => {
+const tryAttachListeners = () => {
   const video = document.querySelector('video');
-  if(!video) return;
+  if(!video) return false;
   
   const controls = document.querySelector('.vp-controls');
   let isVisibleControls = ${!url.includes('controls=0')};
@@ -85,7 +85,13 @@ const addListeners = () => {
       }
     }
   },300);
+  
+  return true;
 };
 
-setTimeout(function(){addListeners()}, 1000);
+if(!tryAttachListeners()){
+    const interval = setInterval(() => {
+      if (tryAttachListeners()) clearInterval(interval);
+    }, 100);
+}
 `
