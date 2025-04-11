@@ -75,7 +75,6 @@ const tryAttachListeners = () => {
   video.addEventListener('volumechange', (e) => sendEvent('volumechange', e));
   video.addEventListener('waiting', (e) => sendEvent('waiting', e));
 
-  
   setInterval(()=>{
     if(controls) {
       const visible = !controls.classList.contains("invisible");
@@ -86,6 +85,7 @@ const tryAttachListeners = () => {
     }
   },300);
   
+  sendEvent('initialized', null);
   return true;
 };
 

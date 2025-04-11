@@ -10,6 +10,7 @@ export interface LayoutProps extends WebViewProps {
 }
 
 export const PlayerEvents = [
+  'initialized',
   'controlschange',
   'fullscreenchange',
   'audioprocess',
