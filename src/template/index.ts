@@ -12,6 +12,7 @@ const addListeners = () => {
   const video = document.querySelector('video');
   const controls = document.querySelector('.vp-controls');
   let isVisibleControls = ${!url.includes('controls=0')};
+  
   window.addEventListener("fullscreenchange", (e) => {
     const orientation = getOrientation();
     sendEvent('fullscreenchange', { e, orientation });
@@ -39,7 +40,7 @@ const addListeners = () => {
     video.addEventListener('seeking', (e) => sendEvent('seeking', e));
     video.addEventListener('stalled', (e) => sendEvent('stalled', e));
     video.addEventListener('suspend', (e) => sendEvent('suspend', e));
-//     video.addEventListener('timeupdate', (e) => sendEvent('timeupdate', e));
+//  video.addEventListener('timeupdate', (e) => sendEvent('timeupdate', e));
     video.addEventListener('volumechange', (e) => sendEvent('volumechange', e));
     video.addEventListener('waiting', (e) => sendEvent('waiting', e));
   }

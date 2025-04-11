@@ -32,13 +32,13 @@ export const Vimeo: React.FC<LayoutProps> = ({
   const onBridgeMessage = useCallback(
     (event: any) => {
       const payload: { name: string; data: any } = JSON.parse(
-        event.nativeEvent.data
+        event.nativeEvent.data,
       )
 
       let bridgeMessageHandler = handlers[payload?.name]
       if (bridgeMessageHandler) bridgeMessageHandler(payload?.data)
     },
-    [handlers]
+    [handlers],
   )
 
   return (
